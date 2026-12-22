@@ -1,5 +1,5 @@
 // Keeps a copy of the page so it opens without internet after the first visit.
-const NAME = 'dinner-split-v1';
+const NAME = 'dinner-split-v2';
 self.addEventListener('install', e => e.waitUntil(
   caches.open(NAME).then(c => c.add(new Request('./', { cache: 'reload' }))).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(

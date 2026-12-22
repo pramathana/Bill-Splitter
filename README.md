@@ -12,6 +12,8 @@ Bagi tagihan makan bersama dari foto struk. Semua berjalan di browser: foto stru
 1. Push `index.html`, `sw.js` dan file ini ke root repository.
 2. Buka Settings > Pages, pilih "Deploy from a branch", branch `main`, folder `/ (root)`.
 
+Struk dengan diskon per barang (HEMAT, DISC, POTONGAN), barang timbangan dan PPN yang sudah termasuk harga juga dikenali.
+
 ## Batasan
 
 Pembaca foto bisa salah, terutama untuk struk pudar, lecek atau buram. Cocokkan setiap baris dengan struk sebelum menagih.

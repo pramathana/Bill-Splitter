@@ -75,7 +75,7 @@ main{position:relative;z-index:1;display:grid;gap:24px;padding-bottom:72px;align
 .dish .m{display:grid;grid-template-columns:32px minmax(0,1fr) auto;gap:12px;border:0;border-radius:20px;background:none;text-align:left;padding:12px 0;min-height:64px}
 .box{width:32px;height:32px;border-radius:50%;border:1.5px solid #14141366;display:grid;place-items:center;font-size:15px;font-weight:700;color:#fff}
 [aria-pressed=true] .box{background:var(--c);border-color:var(--c)}
-.dish .m b{overflow-wrap:anywhere;font-weight:500;font-size:18px;line-height:1.25}.dish .m b small{display:block;font-weight:450;letter-spacing:0}
+.dish .m b{overflow-wrap:anywhere;font-weight:500;font-size:18px;line-height:1.25}.dish .m .num small{display:block;color:var(--clay);letter-spacing:0}.dish .m b small{display:block;font-weight:450;letter-spacing:0}
 .t{border-color:#0000;background:none;text-decoration:underline;text-underline-offset:4px;padding-inline:8px;font-size:15px}
 .item{border-top:1px solid var(--line);padding:10px 0}
 .row{display:grid;grid-template-columns:minmax(0,1fr) 54px 108px 40px;gap:6px}.row input{padding-inline:14px}.row [data-qty]{padding-inline:8px;text-align:center}
@@ -185,7 +185,7 @@ function drawItems(){
  document.body.classList.toggle('has',!!n);$('dropt').textContent=n?'Upload another receipt':'Upload receipt photo';
  $('items').innerHTML=!n?'<p class="hint" style="margin:0">Your dishes show up here once the photo is read.</p>':edit?'<small>Dish, quantity, line total</small>'+S.items.map(it=>`<div class="item"><div class="row"><input id="d-${it.id}" data-dish="${it.id}" value="${esc(it.n)}" placeholder="Type the name" aria-label="Dish" maxlength="80"><input id="q-${it.id}" class="num" data-qty="${it.id}" value="${it.q}" aria-label="Quantity" inputmode="numeric" autocomplete="off"><input id="a-${it.id}" class="num" data-price="${it.id}" value="${plain(it.p)}" placeholder="Price" aria-label="Line total" autocomplete="off"><button class="x" data-rmi="${it.id}" aria-label="Remove ${esc(it.n||'dish')}">×</button></div></div>`).join('')
  :(A?'':'<p class="miss">Add names above, then tap what each person had.</p>')+S.items.map(it=>{const w=A&&it.w[act]||0,who=S.people.filter(p=>it.w[p.id]),all=S.people.length&&who.length===S.people.length;
- return`<div class="dish"><button class="m" data-w="${it.id}" aria-pressed="${!!w}" style="${A?col(A):''}"${A?'':' disabled'}><span class="box">${w?it.q>1?w:'✓':''}</span><b>${esc(it.n||'Dish')}${it.q>1?' ×'+it.q:''}<small>${who.length?all&&it.q<2?'Shared by everyone':esc(who.map(p=>name(p)+(it.q>1?' '+it.w[p.id]:'')).join(', ')):'Nobody yet'}${it.q>1&&A?'. Tap again to add one more':''}</small></b><span class="num">${esc(money(it.p*unit()))}</span></button><button class="t" data-all="${it.id}"${A?'':' disabled'} aria-label="${all?'Clear':'Share with everyone'}: ${esc(it.n||'dish')}">${all?'Clear':'All'}</button></div>`}).join('')}
+ return`<div class="dish"><button class="m" data-w="${it.id}" aria-pressed="${!!w}" style="${A?col(A):''}"${A?'':' disabled'}><span class="box">${w?it.q>1?w:'✓':''}</span><b>${esc(it.n||'Dish')}${it.q>1?' ×'+it.q:''}<small>${who.length?all&&it.q<2?'Shared by everyone':esc(who.map(p=>name(p)+(it.q>1?' '+it.w[p.id]:'')).join(', ')):'Nobody yet'}${it.q>1&&A?'. Tap again to add one more':''}</small></b><span class="num">${esc(money(it.p*unit()))}${it.off?`<small>${esc(money(it.off*unit()))} off</small>`:''}</span></button><button class="t" data-all="${it.id}"${A?'':' disabled'} aria-label="${all?'Clear':'Share with everyone'}: ${esc(it.n||'dish')}">${all?'Clear':'All'}</button></div>`}).join('')}
 function drawFields(){
  for(const k of['disc','printed'])$(k).value=plain(S[k]);$('extra').value=plain(S.extra);for(const k of['svc','tax'])$(k).value=showCharge(k);$('tos').checked=S.tos;$('pay').value=S.pay;
  $('cur').innerHTML=Object.keys(CUR).map(c=>`<option${c===S.cur?' selected':''}>${c}</option>`).join('');
@@ -216,10 +216,10 @@ const item=i=>S.items.find(x=>x.id===i),touch=()=>{commit();draw()},mm=()=>{cons
 function addNames(s){for(const n of s.split(/[,;\n]+/).map(x=>x.trim().slice(0,24)).filter(Boolean)){const id=uid(),used=S.people.map(p=>p.c);let c=0;while(used.includes(c))c++;S.people.push({id,n,c});if(!S.people.some(p=>p.id===S.payer))S.payer=id}}
 const newDish=()=>{const id=uid();edit=true;S.items.push({id,n:'',p:0,q:1,w:{}});touch();$('d-'+id).focus()};
 const PROMPT=`The images are photos of one restaurant receipt (possibly several parts of the same receipt, which may overlap: list each line once). Read it and reply with only a JSON object:
-{"is_receipt":true,"currency":"IDR","items":[{"name":"Nasi goreng","qty":2,"total":90000}],"discount":0,"service":0,"tax":0,"other":0,"total":0}
+{"is_receipt":true,"currency":"IDR","items":[{"name":"Nasi goreng","qty":2,"total":90000,"off":0}],"discount":0,"service":0,"tax":0,"other":0,"total":0}
 Rules:
 - All money values are plain JSON numbers with no separators or symbols. On Indonesian receipts "45.000" and "45,000" both mean 45000.
-- items: every ordered food or drink line, names as printed. total is the LINE total (quantity times unit price), after any discount printed for that line. Add the price of paid extras to their dish. Skip free lines.
+- items: every ordered food or drink line, names as printed. total is the LINE total (quantity times unit price), after any discount printed for that line. A line such as HEMAT, DISC or POTONGAN under an item is a discount on that item: subtract it from the item's total, give the amount in off, and do not list it as an item or again in discount. For goods sold by weight use qty 1. Add the price of paid extras to their dish. Skip free lines.
 - discount: bill-level discounts and vouchers as a positive number. service: service charge amount. tax: tax amount (PB1, PPN, VAT, GST), but 0 if tax is already included in the item prices. other: packaging, delivery or rounding (pembulatan); negative if it lowers the bill.
 - total: the final amount due, not cash given or change. Use 0 if it is not visible.
 - currency: ISO code. Assume IDR if unclear.
@@ -318,8 +318,9 @@ function kind(l){
  if(/sub\W*t[o0]t/.test(low)||has('subtotal'))return'sub';
  if(/pb\s?[1il]\b/.test(low)||has('ppn','tax','pajak','vat','gst','pbjt')||/resto(ran)?\s+tax/.test(low))return'tax';
  if(has('service','svc','serv','layanan'))return'svc';
- if(has('disc','diskon','discount','promo','voucher','potongan'))return'disc';
+ if(has('disc','diskon','discount','promo','voucher','potongan','hemat')||/\bpot\b/.test(low))return'disc';
  if(has('rounding','pembulatan','round'))return'round';
+ if(/tota[l1i]/.test(low)&&/bayar|belanja/.test(low)&&!/item|qty/.test(low))return'total';
  if(has('tunai','cash','kembali','kembalian','change','debit','kredit','credit','qris','gopay','ovo','shopeepay','mandiri','payment','pembayaran','bca','edc'))return'pay';
  if(has('jumlah')&&!/bayar|item|qty/.test(low))return'jumlah';
  if(has('total','grandtotal','tagihan')||/amount due|jumlah bayar/.test(low))return/item|qty|disc/.test(low)?'skip':'total';
@@ -331,34 +332,44 @@ function parseReceipt(L){
  const grouped=L.filter(l=>/\d[.,]\d{3}(?!\d)/.test(l.t)).length>1,val=parseReceipt.n;
  const M=grouped?/(?:Rp\.?\s*|@\s*)?[-(]?\s*\d{1,3}(?:[.,]\d{3})+(?:[.,]\d{2})?(?!\d)\)?/gi:/(?:[$€£@]\s*)?-?(?:\d+[.,]\d{2}|\d{4,7})(?![\d.,%])/g;
  const out={currency:grouped||L.some(l=>/\brp\b/i.test(l.t))?'IDR':S.cur,items:[],discount:0,service:0,tax:0,other:0,total:0,notes:[]};
- let rows=[],tail=[],prev=null,sub=0,ended=false,jum=false;
+ let rows=[],tail=[],prev=null,sub=0,ended=false,jum=false,paid=false,incl=false,offs=0;
  for(const{t:l,c}of L){
-  const m=l.match(M)||[],last=m.length?val(m[m.length-1]):0,neg=/[-(]\s*(rp\.?\s*)?\d/i.test(l),k0=kind(l),k=k0==='jumlah'?sub?'total':(jum=true,'sub'):k0;
+  const m=l.match(M)||[],last=m.length?val(m[m.length-1]):kind(l)==='disc'?val(l.match(/(?:^|[\s(\[{-])(\d{2,3})\)?-?\s*$/)?.[1]||''):0,neg=/(?:^|\s)[-(]\s*(rp\.?\s*)?\d/i.test(l)||/\d-\s*$/.test(l),k0=kind(l),k=k0==='jumlah'?sub?'total':(jum=true,'sub'):k0;
   if(k==='round'){const v=last||val(l.match(/\d[\d.,]*\)?\s*$/)?.[0]||'');out.other+=neg?-v:v;continue}
+  if(paid)continue; // below the payment line are only summaries, such as "Hemat Produk" or "PPN"
+  if(/termasuk|include|incl\b/i.test(l)&&/ppn|pajak|tax|pb1/i.test(l))incl=true;
   if(ended&&last&&(!k||k==='pay'))tail.push(last);
+  // A discount printed under an item lowers that item's price.
+  const it=rows[rows.length-1];
+  if(!ended&&last&&it&&(k==='disc'||neg&&!k&&(l.replace(M,'').match(/[A-Za-z]/g)||[]).length<3)&&last<=it.p){it.p-=last;it.off=(it.off||0)+last;it.alt=(it.alt||[]).map(v=>v-last).filter(v=>v>0);it.wait=false;offs++;prev=null;continue}
   if(k&&k!=='skip'&&last){
    if(k==='sub'){sub=sub||last;ended=true}else if(k==='svc'){out.service=last;ended=true}else if(k==='tax'){out.tax=last;ended=true}
    else if(k==='disc')out.discount+=last;else if(k==='other'){if(ended)out.other+=last;else rows.push({n:l.replace(M,'').trim(),c,q:1,p:last})}
-   else if(k==='total'){if(!out.total||last>out.total&&last<out.total*1.4)out.total=last;ended=true}else if(k==='pay')ended=true;
+   else if(k==='total'){if(!out.total||last>out.total&&last<out.total*1.4)out.total=last;ended=true}else if(k==='pay'){if(ended)paid=true;ended=true}
    prev=null;continue}
   if(k){prev=null;continue}
   if(ended||/\d{1,2}[/:-]\d{2}([/:-]\d{2,4})?/.test(l)&&!m.length){prev=null;continue}
   let q=1,n=l.replace(M,' ').replace(/\brp\b\.?/gi,' ').replace(/\s+/g,' ').trim(),z;
   if(z=n.match(/^(?:[A-Za-z]{1,3}\s+){0,2}(\d{1,2})\s*[xX×]?\s+(?=[A-Za-z(])/)){q=+z[1];n=n.slice(z[0].length)} // stray marks before the quantity are dropped
   else if(z=n.match(/(?:^|\s)[xX×]\s?([\dilI]{1,2})(?=\s|$)/)){q=+z[1].replace(/[ilI]/g,'1');n=n.replace(z[0],' ').replace(/(\s\d{1,2})+\s*$/,'')}
-  else if(z=n.match(/(?:^|\s)[xX×]\s?(\d{1,2})(?=\s|$)|(?:^|\s)(\d{1,2})\s?(?:[xX×@]|pcs)?(?=\s*$)/)){q=+(z[1]||z[2]);n=n.replace(z[0],' ')}
+  else if(z=n.match(/(?:^|\s)[xX×]\s?(\d{1,2})(?=\s|$)|(?:^|\s)(\d{1,2})\s?(?:[xX×@]|pcs)?(?=\s*$)/)){q=+(z[1]||z[2]);n=n.slice(0,z.index)+' '+n.slice(z.index+z[0].length)}
   n=n.replace(/^[^A-Za-z0-9]+|[^A-Za-z0-9)]+$/g,'').replace(/(^|\s)[xX@](?=\s|$)/g,' ').replace(/\s+/g,' ').trim();
   const has=(n.match(/[A-Za-z]/g)||[]).length>2;
   if(!last){prev=has?{n,c}:null;continue}
   const uq=m.length===1&&(l.match(/(?:^|\s)(\d{1,2})\s*[xX×@]\s*(?:rp\.?\s*)?\d/i)||l.match(/\d\s*[xX×]\s*(\d{1,2})\s*$/)),top=rows[rows.length-1];
   if(!has&&!prev&&!uq&&top?.wait){top.wait=false;if(last!==top.p&&last>=top.u)top.alt.push(last);continue} // the line total, printed apart from "3 x 34.000"
-  if(m.length>1&&q<2){const r=last/val(m[m.length-2]);if(r>1&&r<100&&Number.isInteger(r))q=r}
+  if(m.length>1){const r=last/val(m[m.length-2]);if(r>=1&&r<100&&Number.isInteger(r)&&q!==r){q=r;n=n.replace(new RegExp('\\s'+r+'(\\s\\S{1,2})?\\s*$'),'')}} // the printed unit price settles the quantity
+  if(m.length>1&&(z=n.match(/\s(\d{3,5})$/))&&Math.abs(val(m[m.length-2])*z[1]/1000-last)<=Math.max(2,last*.002)){q=1;n=n.slice(0,z.index)+' '+z[1]+' g'} // sold by weight
   const u=m.length>1?val(m[m.length-2]):last,alt=m.length>1&&q*u!==last?[q*u]:[];
   let nc=c;if(!has){n=prev?.n||'';nc=prev?.c||0}prev=null;
   rows.push({n,c:nc,q:q||1,p:uq?+uq[1]*last:last,u,alt,wait:!!uq&&+uq[1]>1||!!uq})}
+ if(incl)out.tax=0;
+ // One discount under the last item with no subtotal after it is a discount on the whole bill.
+ const end=rows[rows.length-1];if(offs===1&&end?.off&&!sub){out.discount+=end.off;end.p+=end.off;end.off=0}
  if(jum&&!out.total&&!out.tax&&!out.service)out.total=sub;
  return finish({rows,tail,sub,grouped,out})}
 function finish({rows,tail,sub,grouped,out}){
+ const off=rows.reduce((a,r)=>a+(r.off||0),0);if(off&&sub&&Math.abs(rows.reduce((a,r)=>a+r.p,0)+off-sub)<1)sub-=off; // subtotal printed before the item discounts
  const raw={rows:rows.map(r=>({...r})),tail,sub,grouped,out:{...out,notes:[]}};
  const add=a=>a.reduce((s,i)=>s+i.p,0),fits=(s,t)=>t>=s*.5&&t<=s*1.35;
  // A row that equals everything above it is an unreadable Subtotal line; what follows are charges and the total.
@@ -368,7 +379,7 @@ function finish({rows,tail,sub,grouped,out}){
  if(!out.total){const s=sub||add(rows),v=tail.filter(v=>v>=s&&v<=s*1.35);if(v.length)out.total=v[0]} // an unreadable Total label
  const fromTotal=out.total&&(out.tax||out.service)?out.total-out.service-out.tax-out.other+out.discount:0;
  if(grouped&&rows.length&&add(rows)!==sub){ // blurred zeros read as 6, 8 or 9: accept the round prices only if they add up exactly
-  const z=rows.map(r=>+String(r.p).replace(/[0689]{3}$/,'000'));const t=z.reduce((a,b)=>a+b,0);if(t===sub||t===fromTotal&&add(rows)!==t){sub=t;rows.forEach((r,i)=>r.p=z[i]);out.notes.push('Some blurry prices were corrected using the subtotal.')}}
+  const z=rows.map(r=>+String(r.p).replace(/[0689]{3}$/,'000'));const t=z.reduce((a,b)=>a+b,0);if(t%500===0&&!off&&(t===sub||t===fromTotal&&add(rows)!==t)){sub=t;rows.forEach((r,i)=>r.p=z[i]);out.notes.push('Some blurry prices were corrected using the subtotal.')}}
  if(sub&&rows.length){const d=Math.round((add(rows)-sub)*100)/100;
   if(d){const one=rows.filter(r=>{const a=String(r.p),b=String(Math.round((r.p-d)*100)/100);return r.p-d>0&&a.length===b.length&&[...a].filter((ch,i)=>ch!==b[i]).length===1});
    if(one.length===1){one[0].p=Math.round((one[0].p-d)*100)/100;out.notes.push(`One blurry price${one[0].n&&one[0].c>=60?' ('+one[0].n+')':''} was corrected using the subtotal.`)}}}
@@ -379,7 +390,7 @@ function finish({rows,tail,sub,grouped,out}){
   let hit=null;for(const T of flat?[flat,out.total]:[out.total])for(const s of[0,5,6,7,7.5,8,10])for(const t of[0,10,11]){const sv=Math.round(net*s/100),tx=Math.round((net+sv)*t/100),e=T-net-sv-tx,pts=Math.abs(e)+(out.service&&Math.abs(out.service-sv)>1?40:0)+(out.tax&&Math.abs(out.tax-tx)>1?40:0);if(Math.abs(e)<=LIM&&(!hit||pts<hit.pts))hit={sv,tx,e,pts,T}}
   if(hit){out.total=hit.T;out.service=hit.sv;out.tax=hit.tx;out.other=Math.round(hit.e*100)/100;out.notes.push('Service and tax were blurry, so they were worked out from the subtotal and total.')}
   else if(out.total>net&&out.total<net*1.35){out.other=out.total-net;out.service=out.tax=0;out.lump=true;out.notes.push('Tax and service were not readable, so they are counted together as other charges.')}}
- out.items=rows.map(r=>{const low=r.c<60||!/[A-Za-z]{3}/.test(r.n);return{name:low?'':r.n,low,qty:r.q,total:r.p,c:r.c}});
+ out.items=rows.map(r=>{const low=r.c<60||!/[A-Za-z]{3}/.test(r.n);return{name:low?'':r.n,low,off:r.off||0,qty:r.q,total:r.p,c:r.c}});
  out.sure=!out.lump&&!!rows.length&&!!out.total&&Math.abs(net+out.service+out.tax+out.other-out.total)<1;
  out.score=(out.sure?600:0)+(okSub?300:0)+out.items.reduce((a,i)=>a+(i.low?-15:i.c-30),0);
  out.raw=raw;return out}
@@ -388,11 +399,13 @@ function combine(seen){
  let top=null;const aim=new Map(),vote=(v,k=1)=>v>0&&aim.set(v,(aim.get(v)||0)+k),tots=[],svs=[0],txs=[0],dis=[0],oth=[0],put=(a,v)=>v!=null&&!a.includes(v)&&a.push(v);
  for(const{raw:{sub,out:o,tail}}of seen){vote(sub,2);if(o.total){put(tots,o.total);vote(o.total-o.service-o.tax-o.other+o.discount)}put(svs,o.service);put(txs,o.tax);put(dis,o.discount);put(oth,o.other);tail.forEach(t=>put(tots,t))}
  for(const base of seen){const R=base.raw.rows;if(!R.length||R.length>40)continue;
-  const opt=R.map((r,i)=>{const m=new Map([[r.p,0]]),set=(v,c)=>{if(v>0&&!(m.get(v)<=c))m.set(v,c)};r.alt?.forEach(v=>set(v,1));
+  const opts=snap=>R.map((r,i)=>{const m=new Map([[r.p,0]]),set=(v,c)=>{if(v>0&&!(m.get(v)<=c))m.set(v,c)};r.alt?.forEach(v=>set(v,1));
    for(const s of seen)if(s!==base){const Z=s.raw.rows,z=Z.length===R.length?Z[i]:Z.find(z=>z.n&&r.n&&near(z.n.toLowerCase(),r.n.toLowerCase(),2));if(z){set(z.p,1);z.alt?.forEach(v=>set(v,2))}}
-   if(base.raw.grouped)for(const[v,c]of[...m])if(/[0689]{3}$/.test(v))set(+String(v).replace(/[0689]{3}$/,'000'),c+1);return[...m]});
-  let D=new Map([[0,[0,[]]]]);for(const o of opt){const N=new Map();for(const[s,[c,p]]of D)for(const[v,k]of o){const t=s+v,q=N.get(t);if(!q||q[0]>c+k)N.set(t,[c+k,[...p,v]])}D=N.size>6000?new Map([...N].sort((a,b)=>a[1][0]-b[1][0]).slice(0,6000)):N}
-  for(const[t,v]of aim){const hit=D.get(t);if(!hit)continue;
+   if(snap)for(const[v,c]of[...m])if(/[0689]{3}$/.test(v))set(+String(v).replace(/[0689]{3}$/,'000'),c+1);return[...m]});
+  const solve=(opt,max)=>{let D=new Map([[0,[0,[]]]]);for(const o of opt){const N=new Map();for(const[s,[c,p]]of D)for(const[v,k]of o){if(c+k>max)continue;const t=s+v,q=N.get(t);if(!q||q[0]>c+k)N.set(t,[c+k,[...p,v]])}D=N.size>6000?new Map([...N].sort((a,b)=>a[1][0]-b[1][0]).slice(0,6000)):N}return D};
+  // Many small changes can reach any total by chance, so only a few are allowed. Zeros misread as 6, 8 or 9 count only when the target is a round amount.
+  const plainD=solve(opts(false),Math.min(3,Math.ceil(R.length/3))),round=base.raw.grouped&&!R.some(r=>r.off)?solve(opts(true),R.length*2):null;
+  for(const[t,v]of aim){const hit=plainD.get(t)||t%500===0&&round?.get(t);if(!hit)continue;
    let g=null;for(const T of tots)for(const s of svs)for(const x of txs)for(const d of dis)for(const e of oth)if(Math.abs(t-d+s+x+e-T)<1&&T>=t*.5&&T<=t*1.4){const n=(s>0)+(x>0)+(d>0)+(e!==0);if(!g||n>g.n)g={n,T,s,x,d,e}}
    const o={...base.raw.out,notes:hit[0]?['Blurry prices were settled by comparing several readings with the printed totals.']:[]};if(g)Object.assign(o,{total:g.T,service:g.s,tax:g.x,discount:g.d,other:g.e});
    const r=finish({...base.raw,sub:t,rows:R.map((r,i)=>({...r,p:hit[1][i]})),out:o});r.score+=v*10-hit[0]*6;if(!top||r.score>top.score)top=r}}
@@ -417,14 +430,14 @@ async function read(files){
   const list=Array.isArray(r?.items)?r.items:[];
   if(!r||r.is_receipt===false||!list.length)return say('No dishes found in that photo. Try a sharper photo of the whole receipt.',true);
   const cur=String(r.currency||'').toUpperCase(),known=!!CUR[cur];if(known&&cur!==S.cur){S.cur=cur;S.round=cur==='IDR'?1000:0}
-  S.items=list.map(x=>({id:uid(),n:String(x?.name??'').slice(0,80),q:Math.min(99,Math.max(1,Math.round(N(x?.qty))||1)),p:fix(Math.max(0,N(x?.total))),w:{}})).filter(x=>x.p>0);
+  S.items=list.map(x=>({id:uid(),n:String(x?.name??'').slice(0,80),q:Math.min(99,Math.max(1,Math.round(N(x?.qty))||1)),p:fix(Math.max(0,N(x?.total))),off:fix(Math.abs(N(x?.off))),w:{}})).filter(x=>x.p>0);
   S.disc=fix(Math.abs(N(r.discount)));S.svc=fix(Math.max(0,N(r.service)));S.tax=fix(Math.max(0,N(r.tax)));S.svcA=S.taxA=true;S.extra=fix(N(r.other));S.printed=fix(Math.max(0,N(r.total)));S.done={};const bad=local?S.items.filter(i=>!i.n).length:0;edit=bad>0||local&&!!(mm()||r.lump);if(edit)$('pic').open=true;touch();
   const d=mm();say(`Found ${S.items.length} dishes. `+(d?`They come to ${money(Math.abs(d))} ${d>0?'less':'more'} than the printed total, so check them against the photo.`:S.printed?r.notes?.length?'The numbers only match the printed total after corrections, so compare every price with the photo.':'They add up to the printed total.':'The printed total was not readable, so check the prices.')+(known||!cur?'':` ${cur} is not supported, so amounts show as ${S.cur}.`)+(local?(bad?` ${bad} ${bad>1?'names were':'name was'} not readable, so type ${bad>1?'them':'it'} in from the photo.`:'')+(r.notes.length?' '+r.notes.join(' '):'')+' Check every line against the photo. The page in Claude reads photos more accurately.':''),!!d||bad>0||!!r.notes?.length);
  }catch(e){if(me!==ctl||e?.code==='cancelled')return;say((ERR[e?.code]||'Reading the photo failed. Try again, or type the dishes in.')+(e?.why?` (${e.why})`:''),true)}
  finally{if(me===ctl){ctl=null;$('stop').hidden=true;$('file').value=''}}}
 document.addEventListener('input',e=>{const t=e.target,d=t.dataset;
  if(d.name){S.people.find(p=>p.id===d.name).n=t.value;drawPeople()}
- else if(d.dish)item(d.dish).n=t.value;else if(d.price)item(d.price).p=parse(t.value);
+ else if(d.dish)item(d.dish).n=t.value;else if(d.price){const i=item(d.price);i.p=parse(t.value);delete i.off}
  else if(d.qty)item(d.qty).q=Math.min(99,Math.max(1,parseInt(t.value)||1));
  else if(t.id==='disc'||t.id==='printed')S[t.id]=parse(t.value);
  else if(t.id==='extra')S.extra=(/^\s*[-−]/.test(t.value)?-1:1)*parse(t.value);
