@@ -1,0 +1,502 @@
+/* Disalin dari index.html. Nilai clamp() dan media query sudah dihitung untuk
+   layar HP selebar 430px, karena video sendiri selebar 1080px. */
+.app {
+  --bg: #f3f0ee;
+  --lift: #fcfbfa;
+  --ink: #141413;
+  --soft: #5f5f5c;
+  --line: #d9d4cd;
+  --orange: #f37338;
+  --clay: #9a3a0a;
+  --blue: #3860be;
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 430px;
+  background: var(--bg);
+  color: var(--ink);
+  font:
+    450 17px/1.4 "Sofia Sans App",
+    Arial,
+    sans-serif;
+  text-align: left;
+}
+.app * {
+  box-sizing: border-box;
+  min-width: 0;
+}
+.app h1,
+.app h2 {
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  margin: 0;
+  text-wrap: balance;
+}
+.app h1 {
+  font-size: 40px;
+  line-height: 1;
+}
+.app.has h1 {
+  font-size: 34px;
+}
+.app h2 {
+  font-size: 28px;
+  line-height: 1.15;
+}
+.app .eye {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: 1;
+  margin: 0 0 12px;
+  color: var(--soft);
+}
+.app .eye::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--orange);
+}
+.app .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid var(--ink);
+  border-radius: 22px;
+  background: #fff;
+  padding: 6px 24px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  min-height: 44px;
+}
+.app .pri {
+  background: var(--ink);
+  color: var(--bg);
+}
+.app .num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.app small {
+  font-size: 15px;
+  color: var(--soft);
+}
+.app nav {
+  width: 398px;
+  margin: 24px auto 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #fff;
+  border-radius: 999px;
+  padding: 10px 12px 10px 28px;
+  box-shadow: 0 4px 24px #0000000a;
+}
+.app nav b {
+  flex: 1;
+  font-weight: 500;
+  font-size: 19px;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+.app nav .btn {
+  padding-inline: 18px;
+}
+.app .hero {
+  width: 398px;
+  margin: auto;
+  display: grid;
+  gap: 36px;
+  padding-block: 48px 56px;
+}
+.app.has .hero {
+  padding-block: 32px 36px;
+}
+.app .hero p {
+  margin: 20px 0 26px;
+  font-size: 18px;
+}
+.app.has .hero .go {
+  margin-top: 20px;
+}
+.app .orb {
+  display: grid;
+  place-items: center;
+}
+.app .drop {
+  position: relative;
+  width: 327px;
+  height: 327px;
+  border-radius: 50%;
+  box-shadow: 0 24px 48px #00000014;
+}
+.app.has .drop {
+  width: 210px;
+  height: 210px;
+}
+.app .drop > svg,
+.app .drop > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.app .sat {
+  position: absolute;
+  right: 0;
+  bottom: 4%;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: #fff;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 4px 24px #0000001a;
+}
+.app .card {
+  width: 398px;
+  margin: auto;
+  border-radius: 40px;
+  padding: 28px 20px;
+  background: var(--lift);
+  box-shadow: 0 24px 48px #00000014;
+}
+.app .sec {
+  margin-top: 44px;
+}
+.app .sec h2,
+.app .card > h2 {
+  margin-bottom: 18px;
+}
+.app .addf {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+}
+.app .input {
+  border: 1px solid #14141380;
+  background: #fff;
+  border-radius: 999px;
+  padding: 8px 20px;
+  min-height: 44px;
+  color: #757575;
+  line-height: 26px;
+}
+.app .miss {
+  color: var(--clay);
+  font-weight: 500;
+  margin: 0 0 12px;
+}
+.dish {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  border-top: 1px solid var(--line);
+  align-items: center;
+  gap: 4px;
+}
+.dish .m {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: center;
+  letter-spacing: -0.02em;
+  font-weight: 500;
+  text-align: left;
+  padding: 12px 0;
+  min-height: 64px;
+  line-height: 1.4;
+}
+.dish .box {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1.5px solid #14141366;
+}
+.dish .m b {
+  font-weight: 500;
+  font-size: 18px;
+  line-height: 1.25;
+}
+.dish .m .num small {
+  display: block;
+  color: var(--clay);
+  letter-spacing: 0;
+}
+.dish .m b small {
+  display: block;
+  font-weight: 450;
+  letter-spacing: 0;
+  line-height: 1.25;
+}
+.dish .t {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  padding: 0 8px;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+.dish small {
+  font-size: 15px;
+  color: var(--soft);
+}
+.app .summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.app dl {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 6px 16px;
+  margin: 18px 0 0;
+  border-top: 1px solid var(--line);
+  padding-top: 18px;
+}
+.app dd {
+  margin: 0;
+}
+.app .big {
+  font-weight: 500;
+  font-size: 26px;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+/* Dipakai mulai adegan 3 */
+.app .ppl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.app .per {
+  display: flex;
+  border-radius: 999px;
+  border: 1.5px solid var(--c);
+  overflow: hidden;
+  background: #fff;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  height: 47px;
+  align-items: center;
+}
+.app .per span {
+  padding: 6px 2px 6px 18px;
+}
+.app .per i {
+  font-style: normal;
+  width: 42px;
+  font-size: 20px;
+  text-align: center;
+}
+.app .per.on {
+  background: var(--c);
+  color: #fff;
+}
+.app .act {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 14px;
+  font-weight: 500;
+}
+.app .act .input {
+  font-weight: 700;
+  color: var(--ink);
+}
+.dish .box {
+  display: grid;
+  place-items: center;
+  font-size: 15px;
+  font-weight: 700;
+  color: #fff;
+}
+.dish .box.on {
+  background: var(--c);
+  border-color: var(--c);
+}
+.app .acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 16px 0 10px;
+}
+.app .item {
+  border-top: 1px solid var(--line);
+  padding: 10px 0;
+}
+.app .row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 54px 108px 40px;
+  gap: 6px;
+  align-items: center;
+}
+.app .row .input {
+  padding-inline: 14px;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+}
+.app .row .q {
+  padding-inline: 8px;
+  text-align: center;
+}
+.app .row i {
+  font-style: normal;
+  font-size: 20px;
+  text-align: center;
+  font-weight: 500;
+}
+.app .ch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 12px;
+}
+.app .ch > div {
+  display: grid;
+  align-content: end;
+  gap: 6px;
+  font-size: 15px;
+  font-weight: 500;
+}
+.app .ch .input {
+  font-size: 16px;
+  font-weight: 450;
+  color: var(--ink);
+  position: relative;
+}
+.app .select svg {
+  position: absolute;
+  right: 14px;
+  top: 16px;
+}
+.app .ck {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 8px;
+}
+.app .ck u {
+  width: 22px;
+  height: 22px;
+  flex: none;
+  border-radius: 3px;
+  background: #fff;
+  display: grid;
+  place-items: center;
+  text-decoration: none;
+}
+.app .side {
+  margin-top: 24px;
+  background: var(--ink);
+  color: #fff;
+  --soft: #bdb8b1;
+  --line: #ffffff33;
+  --clay: #ffa77d;
+}
+.app .side .input {
+  background: none;
+  border-color: #ffffff80;
+  color: #fff;
+}
+.app .bar {
+  display: flex;
+  height: 22px;
+  border-radius: 999px;
+  overflow: hidden;
+  gap: 2px;
+}
+.app .p {
+  border-top: 1px solid var(--line);
+  padding: 14px 0;
+}
+.app .p .h {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: center;
+}
+.app .av {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--c);
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+}
+.app .p b {
+  font-weight: 500;
+  font-size: 18px;
+}
+.app .p .big {
+  font-variant-numeric: tabular-nums;
+}
+.app .p.done .big {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+.app .p .f {
+  display: flex;
+  gap: 0 18px;
+  padding-left: 52px;
+  align-items: center;
+}
+.app .p .f .ck {
+  margin: 0;
+  font-size: 16px;
+}
+.app .p .d {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  font-size: 15px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  color: var(--soft);
+}
+.app .p dl {
+  margin: 2px 0 6px 52px;
+  padding: 0;
+  border: 0;
+  font-size: 15px;
+}
+.app .hint {
+  font-size: 15px;
+  color: var(--soft);
+  margin: 17px 0;
+}
+.app .pay {
+  display: grid;
+  gap: 6px;
+  font-size: 15px;
+  font-weight: 500;
+}
+.app .pay .input {
+  font-size: 17px;
+  font-weight: 450;
+}
+.app .copy {
+  width: 100%;
+  background: var(--bg);
+  color: var(--ink);
+  margin-top: 16px;
+  min-height: 52px;
+  border-radius: 26px;
+}

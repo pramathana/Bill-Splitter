@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="id">
+  <meta charset="utf-8" />
+  <title>Gambar iklan Dinner Bill Splitter</title>
+  <style>
+    @font-face {
+      font-family: "Sofia Sans App";
+      src: url("/public/SofiaSans.woff2") format("woff2");
+      font-weight: 1 1000;
+    }
+    body { margin: 0; }
+    canvas { width: 1080px; display: block; }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "/node_modules/three/build/three.module.js",
+        "three/addons/": "/node_modules/three/examples/jsm/"
+      }
+    }
+  </script>
+  <script type="module">
+    const send = (path, body) => fetch(path, { method: "POST", body });
+    const fail = (e) => send("/error", String(e?.stack ?? e));
+    addEventListener("error", (e) => fail(e.error ?? e.message));
+    addEventListener("unhandledrejection", (e) => fail(e.reason));
+    const { gambar } = await import("/src/gambar.js");
+    const q = new URLSearchParams(location.search);
+    const canvas = await gambar({
+      scale: Number(q.get("skala") ?? 1),
+      samples: Number(q.get("sampel") ?? 48),
+      format: q.get("format") ?? "story",
+      log: (m) => send("/log", m),
+    });
+    document.body.append(canvas);
+    canvas.toBlob((b) => send("/simpan", b), "image/png");
+  </script>
+</html>
