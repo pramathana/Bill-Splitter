@@ -1,0 +1,8 @@
+{
+  "name": "gambar-iklan",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "three": "0.188.0"
+  }
+}
