@@ -1,0 +1,6 @@
+{
+  "private": true,
+  "type": "module",
+  "scripts": { "text": "node run-text.mjs", "photo": "node run-photo.mjs" },
+  "devDependencies": { "playwright-core": "^1.56.0" }
+}
